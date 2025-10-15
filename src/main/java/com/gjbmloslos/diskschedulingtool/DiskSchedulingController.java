@@ -73,6 +73,7 @@ public class DiskSchedulingController {
 
     @FXML
     public void startAlgorithm() {
+
         time = 0;
         logger.getChildren().clear();
         disk.setRequestCollection(new ArrayList<>(diskRequestCollection));

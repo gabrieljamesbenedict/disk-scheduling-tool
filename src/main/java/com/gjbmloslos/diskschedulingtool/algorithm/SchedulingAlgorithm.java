@@ -27,5 +27,5 @@ public abstract class SchedulingAlgorithm {
     public abstract void performOperation();
     protected abstract void fetchNextRequest();
     protected abstract void moveToNextRequest();
-    protected abstract void completeRequest();
+    protected abstract DiskRequest completeRequest();
 }

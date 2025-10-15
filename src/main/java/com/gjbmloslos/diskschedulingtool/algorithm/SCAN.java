@@ -53,7 +53,7 @@ public class SCAN extends SchedulingAlgorithm {
     }
 
     @Override
-    protected void completeRequest() {
+    protected DiskRequest completeRequest() {
         Iterator<DiskRequest> it = requestArrayList.iterator();
         while (it.hasNext()) {
             DiskRequest dr = it.next();
@@ -63,8 +63,11 @@ public class SCAN extends SchedulingAlgorithm {
                 requestArrayList.remove(dr);
                 System.out.println("[INFO] Completed Request " + dr.toString() + timestamp());
                 logger.getChildren().add(new Label("[INFO] Completed Request " + dr.toString() + timestamp()));
+                return dr;
             }
         }
+
+        return null;
     }
 
 }

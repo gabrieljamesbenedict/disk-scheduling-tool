@@ -54,10 +54,12 @@ public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
     }
 
     @Override
-    protected void completeRequest() {
+    protected DiskRequest completeRequest() {
         System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
         logger.getChildren().add(new Label("[INFO] Completed Request " + targetRequest.toString() + timestamp()));
+        DiskRequest dr = targetRequest;
         targetRequest = null;
+        return dr;
     }
 
 }
