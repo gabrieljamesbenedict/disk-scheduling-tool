@@ -1,14 +1,58 @@
 package com.gjbmloslos.diskschedulingtool;
 
+import com.gjbmloslos.diskschedulingtool.algorithm.FirstComeFirstServe;
+import com.gjbmloslos.diskschedulingtool.algorithm.SchedulingAlgorithm;
+import com.gjbmloslos.diskschedulingtool.disk.Disk;
+import com.gjbmloslos.diskschedulingtool.disk.DiskRequest;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+
+import java.util.ArrayDeque;
+import java.util.Random;
+
+import static com.gjbmloslos.diskschedulingtool.config.DiskConfig.DISK_SIZE;
 
 public class DiskSchedulingController {
-    @FXML
-    private Label welcomeText;
+
+    public static int time = 0;
+    public static String timestamp() {
+        return "(" +time + "s)";
+    }
+
+    Disk disk;
+    SchedulingAlgorithm algorithm;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    public void initialize() {
+
+        String algorithmChosen = "FCFS";
+
+        disk = new Disk(DISK_SIZE);
+        switch(algorithmChosen) {
+            case "FCFS" -> {
+                disk.setRequestCollection(new ArrayDeque<>());
+                algorithm = new FirstComeFirstServe(disk);
+            }
+            default -> {
+                System.out.println("[FATAL] Unknown Algorithm Chosen " + timestamp());
+                return;
+            }
+        }
+
+        Random rand = new Random();
+        for (int i = 0 ; i < 20; i++) {
+            DiskRequest dr = new DiskRequest(i, rand.nextInt(disk.getSize()));
+            disk.getRequestCollection().add(dr);
+            System.out.println("[INFO] Created New Request: " + dr.toString() + " " + timestamp());
+        }
+
+
+        while (disk.hasDiskRequests()) {
+            algorithm.performOperation();
+            time++;
+        }
+
+        System.out.println("[INFO] Completed All Requests " + timestamp());
+
     }
+
 }

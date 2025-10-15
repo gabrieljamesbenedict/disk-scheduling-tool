@@ -2,11 +2,11 @@ package com.gjbmloslos.diskschedulingtool.disk;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.Collection;
 
-@NoArgsConstructor
 public class Disk {
 
     @Getter @Setter int head;
@@ -26,9 +26,17 @@ public class Disk {
 
     public void moveHead(int position) {
         if (position < 0 || position >= size) {
-            System.out.println("Move Head Error: Out of disk size bounds.");
+            System.out.println("[ERROR] Outside of disk bounds");
             return;
         }
         setHead(position);
+    }
+
+    public boolean hasDiskRequests() {
+        return !requestCollection.isEmpty();
+    }
+
+    public Disk(int size) {
+        this.size = size;
     }
 }

@@ -9,9 +9,17 @@ import lombok.Setter;
 @NoArgsConstructor
 public abstract class SchedulingAlgorithm {
 
-    @Getter @Setter Disk disk;
-    @Getter @Setter DiskRequest targetRequest;
+    @Getter
+    @Setter
+    Disk disk;
 
-    public abstract void findNextDiskRequest();
+    @Getter
+    @Setter
+    DiskRequest targetRequest;
 
+    public abstract void performOperation();
+
+    public SchedulingAlgorithm(Disk disk) {
+        this.disk = disk;
+    }
 }
