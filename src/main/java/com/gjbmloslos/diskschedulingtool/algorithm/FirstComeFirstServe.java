@@ -2,7 +2,10 @@ package com.gjbmloslos.diskschedulingtool.algorithm;
 
 import com.gjbmloslos.diskschedulingtool.disk.Disk;
 import com.gjbmloslos.diskschedulingtool.disk.DiskRequest;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
+import java.util.ArrayList;
 import java.util.Queue;
 
 import static com.gjbmloslos.diskschedulingtool.DiskSchedulingController.timestamp;
@@ -10,11 +13,13 @@ import static com.gjbmloslos.diskschedulingtool.config.DiskConfig.DISK_HEAD_DEFA
 
 public class FirstComeFirstServe extends SchedulingAlgorithm {
 
-    Queue<DiskRequest> requestQueue;
+    ArrayList<DiskRequest> requestQueue;
+    VBox logger;
 
-    public FirstComeFirstServe(Disk disk) {
+    public FirstComeFirstServe(Disk disk, VBox logger) {
         super(disk);
-        requestQueue = (Queue<DiskRequest>) disk.getRequestCollection();
+        requestQueue = (ArrayList<DiskRequest>) disk.getRequestCollection();
+        this.logger = logger;
     }
 
     @Override
@@ -31,8 +36,9 @@ public class FirstComeFirstServe extends SchedulingAlgorithm {
 
     @Override
     protected void fetchNextRequest() {
-        targetRequest = requestQueue.remove();
+        targetRequest = requestQueue.get(0);
         System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());
+        logger.getChildren().add(new Label("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp()));
     }
 
     @Override
@@ -47,6 +53,8 @@ public class FirstComeFirstServe extends SchedulingAlgorithm {
     @Override
     protected void completeRequest() {
         System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
+        logger.getChildren().add(new Label("[INFO] Completed Request " + targetRequest.toString() + " " + timestamp()));
+        requestQueue.remove(targetRequest);
         targetRequest = null;
     }
 

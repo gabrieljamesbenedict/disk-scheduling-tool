@@ -2,12 +2,14 @@ package com.gjbmloslos.diskschedulingtool.algorithm;
 
 import com.gjbmloslos.diskschedulingtool.disk.Disk;
 import com.gjbmloslos.diskschedulingtool.disk.DiskRequest;
+import javafx.scene.layout.VBox;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import static com.gjbmloslos.diskschedulingtool.config.DiskConfig.DISK_HEAD_DEFAULT;
+import static com.gjbmloslos.diskschedulingtool.config.DiskConfig.DISK_SIZE;
 
 @NoArgsConstructor
 @Data
@@ -18,7 +20,7 @@ public abstract class SchedulingAlgorithm {
 
     public SchedulingAlgorithm(Disk disk) {
         this.disk = disk;
-        disk.setHead(DISK_HEAD_DEFAULT);
+        disk.setHead(DISK_SIZE/2);
         setTargetRequest(null);
     }
 

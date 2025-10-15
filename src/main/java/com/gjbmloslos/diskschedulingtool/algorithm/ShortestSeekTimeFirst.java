@@ -2,6 +2,9 @@ package com.gjbmloslos.diskschedulingtool.algorithm;
 
 import com.gjbmloslos.diskschedulingtool.disk.Disk;
 import com.gjbmloslos.diskschedulingtool.disk.DiskRequest;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import lombok.extern.flogger.Flogger;
 
 import java.util.ArrayList;
 
@@ -10,10 +13,12 @@ import static com.gjbmloslos.diskschedulingtool.DiskSchedulingController.timesta
 public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
 
     ArrayList<DiskRequest> requestArrayList;
+    VBox logger;
 
-    public ShortestSeekTimeFirst(Disk disk) {
+    public ShortestSeekTimeFirst(Disk disk, VBox logger) {
         super(disk);
         requestArrayList = (ArrayList<DiskRequest>) disk.getRequestCollection();
+        this.logger = logger;
     }
 
     @Override
@@ -36,6 +41,7 @@ public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
                 ).toList().get(0);
         requestArrayList.remove(targetRequest);
         System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());
+        logger.getChildren().add(new Label("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp()));
     }
 
     @Override
@@ -50,6 +56,7 @@ public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
     @Override
     protected void completeRequest() {
         System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
+        logger.getChildren().add(new Label("[INFO] Completed Request " + targetRequest.toString() + timestamp()));
         targetRequest = null;
     }
 

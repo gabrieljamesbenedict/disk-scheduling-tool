@@ -3,6 +3,7 @@ module com.gjbmloslos.diskschedulingtool {
     requires javafx.fxml;
     requires static lombok;
     requires java.logging;
+    requires java.sql;
 
 
     opens com.gjbmloslos.diskschedulingtool to javafx.fxml;
