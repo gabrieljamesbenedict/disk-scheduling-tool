@@ -23,9 +23,10 @@ public class SCAN extends SchedulingAlgorithm {
     }
 
     @Override
-    public void performOperation() {
-        completeRequest();
+    public DiskRequest performOperation() {
+        DiskRequest dr = completeRequest();
         moveToNextRequest();
+        return dr;
     }
 
     @Override

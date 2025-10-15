@@ -22,18 +22,6 @@ public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
     }
 
     @Override
-    public void performOperation() {
-        if (targetRequest == null) {
-            fetchNextRequest();
-        } else {
-            moveToNextRequest();
-            if (targetRequest.getRequestAddress() == disk.getHead()) {
-                completeRequest();
-            }
-        }
-    }
-
-    @Override
     protected void fetchNextRequest() {
         targetRequest = requestArrayList.stream()
                 .sorted(

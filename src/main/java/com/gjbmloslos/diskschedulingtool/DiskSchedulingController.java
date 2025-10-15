@@ -74,6 +74,8 @@ public class DiskSchedulingController {
     @FXML
     public void startAlgorithm() {
 
+        String result = "";
+
         time = 0;
         logger.getChildren().clear();
         disk.setRequestCollection(new ArrayList<>(diskRequestCollection));
@@ -99,12 +101,16 @@ public class DiskSchedulingController {
 
 
         while (disk.hasDiskRequests()) {
-            algorithm.performOperation();
+            DiskRequest completed = algorithm.performOperation();
+            if (completed != null) result += "Request#"+completed.getId() + " -> ";
             time++;
         }
+        result += "Done\nTotal Seek Time: " + time;
 
         System.out.println("[INFO] Completed All Requests " + timestamp());
+        System.out.println(result);
         logger.getChildren().add(new Label("[INFO] Completed All Requests " + timestamp()));
+        logger.getChildren().add(new Label(result));
     }
 
 }

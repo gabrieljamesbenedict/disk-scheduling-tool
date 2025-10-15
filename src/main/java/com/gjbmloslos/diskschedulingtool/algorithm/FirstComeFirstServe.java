@@ -23,18 +23,6 @@ public class FirstComeFirstServe extends SchedulingAlgorithm {
     }
 
     @Override
-    public void performOperation() {
-        if (targetRequest == null) {
-            fetchNextRequest();
-        } else {
-            moveToNextRequest();
-            if (targetRequest.getRequestAddress() == disk.getHead()) {
-                completeRequest();
-            }
-        }
-    }
-
-    @Override
     protected void fetchNextRequest() {
         targetRequest = requestQueue.get(0);
         System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());

@@ -24,7 +24,21 @@ public abstract class SchedulingAlgorithm {
         setTargetRequest(null);
     }
 
-    public abstract void performOperation();
+    public DiskRequest performOperation() {
+        DiskRequest dr = null;
+        if (targetRequest == null) {
+            fetchNextRequest();
+        } else {
+            moveToNextRequest();
+            if (targetRequest.getRequestAddress() == disk.getHead()) {
+                dr = completeRequest();
+            }
+        }
+
+        return dr;
+    }
+
+
     protected abstract void fetchNextRequest();
     protected abstract void moveToNextRequest();
     protected abstract DiskRequest completeRequest();

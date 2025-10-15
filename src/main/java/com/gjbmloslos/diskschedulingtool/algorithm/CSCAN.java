@@ -22,9 +22,10 @@ public class CSCAN extends SchedulingAlgorithm {
     }
 
     @Override
-    public void performOperation() {
-        completeRequest();
+    public DiskRequest performOperation() {
+        DiskRequest dr = completeRequest();
         moveToNextRequest();
+        return dr;
     }
 
     @Override
