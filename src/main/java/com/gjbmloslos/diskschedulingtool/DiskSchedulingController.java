@@ -1,6 +1,7 @@
 package com.gjbmloslos.diskschedulingtool;
 
 import com.gjbmloslos.diskschedulingtool.algorithm.FirstComeFirstServe;
+import com.gjbmloslos.diskschedulingtool.algorithm.SCAN;
 import com.gjbmloslos.diskschedulingtool.algorithm.SchedulingAlgorithm;
 import com.gjbmloslos.diskschedulingtool.algorithm.ShortestSeekTimeFirst;
 import com.gjbmloslos.diskschedulingtool.disk.Disk;
@@ -27,7 +28,7 @@ public class DiskSchedulingController {
     @FXML
     public void initialize() {
 
-        String algorithmChosen = "SSTF";
+        String algorithmChosen = "SCAN";
 
         disk = new Disk(DISK_SIZE);
         switch(algorithmChosen) {
@@ -38,6 +39,10 @@ public class DiskSchedulingController {
             case "SSTF" -> {
                 disk.setRequestCollection(new ArrayList<>());
                 algorithm = new ShortestSeekTimeFirst(disk);
+            }
+            case "SCAN" -> {
+                disk.setRequestCollection(new ArrayList<>());
+                algorithm = new SCAN(disk);
             }
             default -> {
                 System.out.println("[FATAL] Unknown Algorithm Chosen " + timestamp());
