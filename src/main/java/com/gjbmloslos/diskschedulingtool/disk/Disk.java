@@ -14,21 +14,21 @@ public class Disk {
 
     @Getter @Setter Collection<DiskRequest> requestCollection;
 
-    void incrementHead () {
+    public void incrementHead () {
         head++;
         if (head >= size) head = 0;
     }
 
-    void decrementHead() {
+    public void decrementHead() {
         head--;
         if (head < 0) head = size-1;
     }
 
-    void moveHead(int position) {
+    public void moveHead(int position) {
         if (position < 0 || position >= size) {
             System.out.println("Move Head Error: Out of disk size bounds.");
             return;
         }
-        head = position;
+        setHead(position);
     }
 }
