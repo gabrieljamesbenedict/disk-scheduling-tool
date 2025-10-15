@@ -3,7 +3,7 @@ package com.gjbmloslos.diskschedulingtool;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class DiskSchedulingController {
     @FXML
     private Label welcomeText;
 
