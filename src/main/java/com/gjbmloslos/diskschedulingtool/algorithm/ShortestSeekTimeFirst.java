@@ -1,4 +1,56 @@
 package com.gjbmloslos.diskschedulingtool.algorithm;
 
-public class ShortestSeekTimeFirst {
+import com.gjbmloslos.diskschedulingtool.disk.Disk;
+import com.gjbmloslos.diskschedulingtool.disk.DiskRequest;
+
+import java.util.ArrayList;
+
+import static com.gjbmloslos.diskschedulingtool.DiskSchedulingController.timestamp;
+
+public class ShortestSeekTimeFirst extends SchedulingAlgorithm {
+
+    ArrayList<DiskRequest> requestArrayList;
+
+    public ShortestSeekTimeFirst(Disk disk) {
+        super(disk);
+        requestArrayList = (ArrayList<DiskRequest>) disk.getRequestCollection();
+    }
+
+    @Override
+    public void performOperation() {
+        if (targetRequest == null) {
+            fetchNextRequest();
+        } else {
+            moveToNextRequest();
+            if (targetRequest.getRequestAddress() == disk.getHead()) {
+                completeRequest();
+            }
+        }
+    }
+
+    @Override
+    protected void fetchNextRequest() {
+        targetRequest = requestArrayList.stream()
+                .sorted(
+                        (a, b) -> Math.abs(a.getRequestAddress()-disk.getHead()) - Math.abs(b.getRequestAddress()-disk.getHead())
+                ).toList().get(0);
+        requestArrayList.remove(targetRequest);
+        System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());
+    }
+
+    @Override
+    protected void moveToNextRequest() {
+        if (targetRequest.getRequestAddress() > disk.getHead()) {
+            disk.incrementHead();
+        } else if (targetRequest.getRequestAddress() < disk.getHead()) {
+            disk.decrementHead();
+        }
+    }
+
+    @Override
+    protected void completeRequest() {
+        System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
+        targetRequest = null;
+    }
+
 }

@@ -15,35 +15,39 @@ public class FirstComeFirstServe extends SchedulingAlgorithm {
     public FirstComeFirstServe(Disk disk) {
         super(disk);
         requestQueue = (Queue<DiskRequest>) disk.getRequestCollection();
-        disk.setHead(DISK_HEAD_DEFAULT);
-        setTargetRequest(null);
     }
 
     @Override
     public void performOperation() {
         if (targetRequest == null) {
-            // No current address to look for
-
-            targetRequest = requestQueue.remove();
-            System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());
-
+            fetchNextRequest();
         } else {
-            // Has current address to look for
-
-            int targetRequestAddress = targetRequest.getRequestAddress();
-
-            if (targetRequestAddress > disk.getHead()) {
-                // Move head upwards
-                disk.incrementHead();
-            } else if (targetRequestAddress < disk.getHead()) {
-                // Move head downwards
-                disk.decrementHead();
-            } else {
-                // Completed disk request
-                System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
-                targetRequest = null;
+            moveToNextRequest();
+            if (targetRequest.getRequestAddress() == disk.getHead()) {
+                completeRequest();
             }
-
         }
     }
+
+    @Override
+    protected void fetchNextRequest() {
+        targetRequest = requestQueue.remove();
+        System.out.println("[INFO] Next Request Scheduled: " + targetRequest.toString() + " " + timestamp());
+    }
+
+    @Override
+    protected void moveToNextRequest() {
+        if (targetRequest.getRequestAddress() > disk.getHead()) {
+            disk.incrementHead();
+        } else if (targetRequest.getRequestAddress() < disk.getHead()) {
+            disk.decrementHead();
+        }
+    }
+
+    @Override
+    protected void completeRequest() {
+        System.out.println("[INFO] Completed Request " + targetRequest.toString() + timestamp());
+        targetRequest = null;
+    }
+
 }
